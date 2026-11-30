@@ -2,13 +2,13 @@
 
 <img src="https://i.ibb.co/N26rv2qt/27bc5646a677.jpg" alt="Phonephix Bot" width="420" />
 
-# 👑 Phonephix Bot
+# 👑 PERAMIHO BOT 
 
 **Secure · Fast · Powerful · Premium**
 
 Developed by **Dvary** — Connect · Chat · Enjoy
 
-[Join the Phonephix Pro channel](https://whatsapp.com/channel/0029VbCRC9b5fM5cruU8PF2M)
+
 
 ### 🚀 Get the bot in one click
 
