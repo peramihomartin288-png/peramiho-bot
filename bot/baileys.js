@@ -1,7 +1,7 @@
 /**
  * =====================================================
  *  PHONEPHIX BOT - BAILEYS LOADER
- *  Works whether @whiskeysockets/baileys is CommonJS or
+ *  Works whether wahab-baileys is CommonJS or
  *  ESM-only (fixes ERR_REQUIRE_ESM).
  *
  *  - server.js calls `await load()` once at boot
@@ -11,7 +11,7 @@
 
 'use strict';
 
-const PKG = '@whiskeysockets/baileys';
+const PKG = 'wahab-baileys';
 let cached = null;
 
 function isEsmError(e) {

@@ -4,6 +4,14 @@ const {
     downloadMediaMessage
 } = require('../../../../../../../bot/baileys').get();
 
+function unwrapViewOnce(message) {
+    if (!message) return message;
+    if (message.viewOnceMessageV2) return message.viewOnceMessageV2.message;
+    if (message.viewOnceMessage) return message.viewOnceMessage.message;
+    if (message.ephemeralMessage) return unwrapViewOnce(message.ephemeralMessage.message);
+    return message;
+}
+
 module.exports = {
     name: 'vv',
     aliases: ['viewonce', 'reveal'],
@@ -21,67 +29,11 @@ module.exports = {
         const { sock, msg, from } = ctx;
 
         try {
-            const contextInfo =
-                msg.message?.extendedTextMessage?.contextInfo;
-
+            const contextInfo = msg.message?.extendedTextMessage?.contextInfo;
             const quoted = contextInfo?.quotedMessage;
 
             if (!quoted) {
-                return await sock.sendMessage(
-                    from,
-                    {
-                        text:
-                            '❌ *Reply to a normal image, video, or audio.*\n\n' +
-                            'Example:\n' +
-                            '↩️ Reply to media → `.vv`'
-                    },
-                    { quoted: msg }
-                );
-            }
-
-            // Detect View Once media
-            const viewOnce =
-                quoted?.viewOnceMessage ||
-                quoted?.viewOnceMessageV2 ||
-                quoted?.viewOnceMessageV2Extension ||
-                quoted?.message?.viewOnceMessage ||
-                quoted?.message?.viewOnceMessageV2;
-
-            if (viewOnce) {
-                return await sock.sendMessage(
-                    from,
-                    {
-                        text:
-                            '🔒 *View Once detected.*\n\n' +
-                            'This command does not bypass View Once privacy protection.'
-                    },
-                    { quoted: msg }
-                );
-            }
-
-            // Detect normal media
-            const image =
-                quoted?.imageMessage;
-
-            const video =
-                quoted?.videoMessage;
-
-            const audio =
-                quoted?.audioMessage;
-
-            const document =
-                quoted?.documentMessage;
-
-            if (!image && !video && !audio && !document) {
-                return await sock.sendMessage(
-                    from,
-                    {
-                        text:
-                            '❌ *Unsupported message.*\n\n' +
-                            'Reply to a normal image, video, audio, or document.'
-                    },
-                    { quoted: msg }
-                );
+                return await sock.sendMessage(from, { text: '❌ *Please reply to a View Once message.*' }, { quoted: msg });
             }
 
             const targetMessage = {
@@ -90,94 +42,33 @@ module.exports = {
                     id: contextInfo?.stanzaId,
                     participant: contextInfo?.participant
                 },
-                message: quoted
+                message: unwrapViewOnce(quoted)
             };
 
             const buffer = await downloadMediaMessage(
                 targetMessage,
                 'buffer',
                 {},
-                {
-                    logger: console
-                }
+                { logger: console }
             );
 
             if (!buffer || !buffer.length) {
                 throw new Error('Media download returned empty data.');
             }
 
-            // IMAGE
-            if (image) {
-                return await sock.sendMessage(
-                    from,
-                    {
-                        image: buffer,
-                        caption:
-                            image.caption || ''
-                    },
-                    { quoted: msg }
-                );
+            const unwrapped = unwrapViewOnce(quoted);
+
+            if (unwrapped.imageMessage) {
+                await sock.sendMessage(from, { image: buffer, caption: '✅ *View Once Revealed*' }, { quoted: msg });
+            } else if (unwrapped.videoMessage) {
+                await sock.sendMessage(from, { video: buffer, caption: '✅ *View Once Revealed*' }, { quoted: msg });
+            } else {
+                await sock.sendMessage(from, { text: '❌ *Unsupported media type.*' }, { quoted: msg });
             }
 
-            // VIDEO
-            if (video) {
-                return await sock.sendMessage(
-                    from,
-                    {
-                        video: buffer,
-                        caption:
-                            video.caption || ''
-                    },
-                    { quoted: msg }
-                );
-            }
-
-            // AUDIO
-            if (audio) {
-                return await sock.sendMessage(
-                    from,
-                    {
-                        audio: buffer,
-                        mimetype:
-                            audio.mimetype || 'audio/mpeg',
-                        ptt: !!audio.ptt
-                    },
-                    { quoted: msg }
-                );
-            }
-
-            // DOCUMENT
-            if (document) {
-                return await sock.sendMessage(
-                    from,
-                    {
-                        document: buffer,
-                        mimetype:
-                            document.mimetype ||
-                            'application/octet-stream',
-                        fileName:
-                            document.fileName ||
-                            'document'
-                    },
-                    { quoted: msg }
-                );
-            }
-
-        } catch (error) {
-            console.error(
-                '[VV ERROR]',
-                error
-            );
-
-            await sock.sendMessage(
-                from,
-                {
-                    text:
-                        '❌ *Failed to process the media.*\n\n' +
-                        `${error?.message || 'Unknown error'}`
-                },
-                { quoted: msg }
-            );
+        } catch (err) {
+            console.error('[VV ERROR]', err);
+            await sock.sendMessage(from, { text: '❌ Failed to reveal: ' + err.message }, { quoted: msg });
         }
     }
 };
