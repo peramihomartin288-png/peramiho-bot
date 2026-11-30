@@ -1,36 +1,37 @@
 # PERAMIHO BOT
 
-WhatsApp bot project. This branch is being prepared for a **Termux (Android) local run**; it is not a VPS deployment branch.
+This branch is a Termux/Android portability work-in-progress. It has **not yet been validated on a real Android device**, and its dependencies or WhatsApp integration may fail on Termux.
 
-> This branch is a work-in-progress Termux preparation. The underlying WhatsApp library and third-party dependencies may change or stop working, and this project cannot guarantee uninterrupted operation or compatibility with WhatsApp.
+## Install in Termux
 
-## Termux setup
-
-1. Install Termux from a trusted source (F-Droid or the official Termux GitHub releases; avoid outdated Play Store builds).
-2. Open Termux and run:
+Install Termux from its official source, then:
 
 ```sh
 pkg update && pkg upgrade -y
 pkg install nodejs-lts git -y
-git clone https://github.com/peramihomartin288-png/peramiho-bot.git
+git clone -b termux-peramiho-support https://github.com/peramihomartin288-png/peramiho-bot.git
 cd peramiho-bot
 npm install
 npm start
 ```
 
-3. Follow the bot's pairing prompt, if one appears, and use WhatsApp's **Linked Devices** flow.
-4. To start again later:
+Use the WhatsApp Linked Devices process only for an account you control. Keep the session/auth files private; they can grant access to your WhatsApp account.
+
+## Restart later
 
 ```sh
 cd peramiho-bot
 npm start
 ```
 
-## Notes
+## Termux limitations
 
-- Keep Termux open while the process runs. Android battery/background restrictions may interrupt it.
-- Do not expose pairing codes, auth/session files, or backups. Anyone with session data may be able to access your WhatsApp account.
-- This branch does not make or guarantee automatic channel-follow actions. Manage channel subscriptions in WhatsApp yourself.
-- The bot's protected/integrity-checked files have not been altered as part of this branch's documentation-only preparation.
-- The logo image provided in chat could not be uploaded to the repository in this step; place it in `assets/peramiho-bot.png` and update the image reference once the file is available.
+- Keep Termux running and exempt it from battery optimization if Android offers that setting. Android may still stop background processes.
+- Termux local file storage is used by this project; no MongoDB/VPS is required by its file database.
+- Some optional media tools or native dependencies may not work on Android. If `npm install` fails, save the exact error output and do not delete auth/session files.
+- This branch is a portability preparation, not a tested/released replacement. The core bot code and integrity-protected files have not been rewritten here.
+- Channel subscriptions should be managed explicitly by the account owner in WhatsApp; this branch does not perform automatic channel-follow actions.
 
+## Project identity
+
+PERAMIHO BOT. The repository logo file has not been added in this update because the supplied chat image was not available as a binary file to the GitHub write operation.
