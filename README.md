@@ -35,3 +35,14 @@ npm start
 ## Project identity
 
 PERAMIHO BOT. The repository logo file has not been added in this update because the supplied chat image was not available as a binary file to the GitHub write operation.
+
+
+## Diagnose Termux environment before startup
+
+Run the environment check from the repository root:
+
+```sh
+bash termux-diagnostic.sh
+```
+
+This checks basic platform, Node/npm, disk and data-directory writeability. It does not start the bot or validate WhatsApp connectivity.
