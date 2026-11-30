@@ -40,7 +40,7 @@ module.exports = {
                 );
 
             const text =
-                `╭━━━〔 🤖 *PHONEPHIX BOT* 〕━━━╮\n` +
+                `╭━━━〔 🤖 *PERAMIHO BOT* 〕━━━╮\n` +
                 `┃\n` +
                 `┃ 🟢 *BOT IS ONLINE*\n` +
                 `┃\n` +

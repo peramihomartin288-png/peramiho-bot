@@ -3,7 +3,7 @@
 module.exports = {
   apps: [
     {
-      name: 'phonephix-bot',
+      name: 'peramiho-bot',
       script: 'server.js',
       instances: 1,
       exec_mode: 'fork',
@@ -13,7 +13,7 @@ module.exports = {
       min_uptime: '20s',
       kill_timeout: 15000,
       // safety net: restart cleanly if memory ever balloons (set ~90% of your RAM)
-      // max_memory_restart: '12G',
+      max_memory_restart: '900M',
       env: { NODE_ENV: 'production' }
     }
   ]

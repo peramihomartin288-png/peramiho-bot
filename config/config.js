@@ -67,7 +67,7 @@ const config = {
 
   // ---------- BOT ----------
   bot: {
-    name: toStr(process.env.BOT_NAME, 'Phonephix Bot'),
+    name: toStr(process.env.BOT_NAME, 'PERAMIHO BOT'),
     version: toStr(process.env.BOT_VERSION, '1.0.0'),
     owner: toStr(process.env.BOT_OWNER, 'Dvary'),
     ownerNumber: toStr(process.env.OWNER_NUMBER, '').replace(/[^\d]/g, ''),
@@ -106,8 +106,8 @@ const config = {
   // ---------- WEB PANEL ----------
   web: {
     enabled: toBool(process.env.WEB_PANEL_ENABLED, true),
-    title: toStr(process.env.WEB_TITLE, 'Phonephix Bot Panel'),
-    description: 'Phonephix single-user WhatsApp bot',
+    title: toStr(process.env.WEB_TITLE, 'PERAMIHO BOT Panel'),
+    description: 'PERAMIHO BOT - single-user WhatsApp bot',
     theme: toStr(process.env.WEB_THEME, 'dark')
   },
 
